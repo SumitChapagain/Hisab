@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Slot, useRouter } from 'expo-router';
-import { View, ActivityIndicator } from 'react-native';
+import { View, ActivityIndicator, Image } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { initDatabase, getGroup } from '../src/data/database';
 import { ThemeProvider, useTheme } from '../src/theme';
@@ -21,7 +21,15 @@ export default function RootLayout() {
   }, [router]);
 
   if (!ready) {
-    return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#F7F8FC' }}><ActivityIndicator color="#5146E5" /></View>;
+    return (
+      <>
+        <StatusBar style="light" />
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#023F25', gap: 24 }}>
+          <Image source={require('../assets/splash-icon.png')} style={{ width: 260, height: 230 }} resizeMode="contain" />
+          <ActivityIndicator color="#E7AE2D" />
+        </View>
+      </>
+    );
   }
 
   return <ThemeProvider><ThemedRoot /></ThemeProvider>;

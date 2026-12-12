@@ -4,6 +4,7 @@ import { getDatabase, initDatabase } from './data/database';
 
 export type ThemeMode = 'light' | 'dark';
 export type AppThemeColors = {
+  brand: string;
   background: string;
   surface: string;
   text: string;
@@ -11,6 +12,7 @@ export type AppThemeColors = {
   border: string;
   primary: string;
   primarySoft: string;
+  accent: string;
   success: string;
   danger: string;
   warning: string;
@@ -19,11 +21,11 @@ export type AppThemeColors = {
 };
 
 const light: AppThemeColors = {
-  background: '#F7F8FC', surface: '#FFFFFF', text: '#171923', secondary: '#777E90', border: '#E7E9F2', primary: '#5146E5', primarySoft: '#F0EFFF', success: '#16A36A', danger: '#EF4444', warning: '#F59E0B', tab: '#FFFFFF', statusBar: 'dark' as const,
+  brand: '#023F25', background: '#F8F5EA', surface: '#FFFCF3', text: '#193A2B', secondary: '#718174', border: '#E4E8DE', primary: '#075C3B', primarySoft: '#E4EFE7', accent: '#E7AE2D', success: '#28835A', danger: '#C85048', warning: '#E7AE2D', tab: '#FFFCF3', statusBar: 'dark' as const,
 };
 
 const dark: AppThemeColors = {
-  background: '#11131A', surface: '#1B1E28', text: '#F7F8FC', secondary: '#A9AEBD', border: '#303442', primary: '#7C72F2', primarySoft: '#2A2847', success: '#35C983', danger: '#F87171', warning: '#FBBF24', tab: '#1B1E28', statusBar: 'light' as const,
+  brand: '#023F25', background: '#0C1C16', surface: '#142A20', text: '#F7F1E2', secondary: '#AFBEAF', border: '#2D4535', primary: '#237B4C', primarySoft: '#203B2D', accent: '#F2BB3B', success: '#58BD82', danger: '#F07C73', warning: '#F2BB3B', tab: '#142A20', statusBar: 'light' as const,
 };
 
 const ThemeContext = createContext<{ mode: ThemeMode; colors: AppThemeColors; setMode: (mode: ThemeMode) => void }>({

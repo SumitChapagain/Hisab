@@ -33,6 +33,13 @@ export default function Expenses() {
     ]);
   };
 
+  const showDetails = (expense: any, payerName: string) => {
+    Alert.alert(
+      expense.item_name,
+      `Amount: ${formatNpr(expense.amount_paisa)}\nCategory: ${expense.category}\nDate: ${expense.expense_date}\nPaid by: ${payerName}\n\nNote:\n${expense.notes?.trim() || 'No note added.'}`,
+    );
+  };
+
   return (
     <View style={[styles.page, { backgroundColor: colors.background }]}>
       <Text style={[styles.title, { color: colors.text }]}>Expenses</Text>
@@ -45,7 +52,26 @@ export default function Expenses() {
       <ScrollView contentContainerStyle={{ paddingBottom: 30 }} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={load} />}>
         {filtered.length === 0 ? <View style={styles.empty}><Text style={[styles.emptyTitle, { color: colors.text }]}>No expenses found</Text><Text style={[styles.emptyText, { color: colors.secondary }]}>Add an expense or change your filters.</Text></View> : filtered.map((expense) => {
           const payer = members.find((member) => member.id === expense.paid_by);
-          return <View key={expense.id} style={[styles.row, { backgroundColor: colors.surface, borderColor: colors.border }]}><View style={[styles.avatar, { backgroundColor: payer?.color ?? '#777E90' }]}><Text style={styles.avatarText}>{payer?.avatar ?? '?'}</Text></View><View style={{ flex: 1 }}><Text style={[styles.item, { color: colors.text }]}>{expense.item_name}</Text><Text style={[styles.meta, { color: colors.secondary }]}>{payer?.name ?? 'Unknown'} • {expense.category} • {expense.expense_date}</Text></View><Text style={[styles.amount, { color: colors.text }]}>{formatNpr(expense.amount_paisa)}</Text><Pressable style={styles.delete} onPress={() => remove(expense)}><Trash2 size={17} color={colors.danger} /></Pressable></View>;
+          return (
+            <View key={expense.id} style={[styles.row, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+              <Pressable
+                style={styles.expenseDetails}
+                onPress={() => showDetails(expense, payer?.name ?? 'Unknown')}
+                accessibilityRole="button"
+                accessibilityLabel={`View details for ${expense.item_name}`}
+              >
+                <View style={[styles.avatar, { backgroundColor: payer?.color ?? '#777E90' }]}><Text style={styles.avatarText}>{payer?.avatar ?? '?'}</Text></View>
+                <View style={{ flex: 1 }}>
+                  <Text style={[styles.item, { color: colors.text }]}>{expense.item_name}</Text>
+                  <Text style={[styles.meta, { color: colors.secondary }]}>{payer?.name ?? 'Unknown'} • {expense.category} • {expense.expense_date}</Text>
+                </View>
+                <Text style={[styles.amount, { color: colors.text }]}>{formatNpr(expense.amount_paisa)}</Text>
+              </Pressable>
+              <Pressable style={styles.delete} onPress={() => remove(expense)} accessibilityRole="button" accessibilityLabel={`Delete ${expense.item_name}`}>
+                <Trash2 size={17} color={colors.danger} />
+              </Pressable>
+            </View>
+          );
         })}
       </ScrollView>
     </View>
@@ -53,6 +79,6 @@ export default function Expenses() {
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: '#F7F8FC', paddingHorizontal: 18 }, title: { color: '#171923', fontSize: 28, fontWeight: '800', paddingTop: 58, marginBottom: 12 }, search: { height: 48, borderRadius: 8, backgroundColor: '#fff', borderWidth: 1, borderColor: '#E7E9F2', flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, marginBottom: 10 }, searchInput: { flex: 1, paddingHorizontal: 8, fontSize: 15 }, filter: { height: 36, borderRadius: 18, backgroundColor: '#fff', borderWidth: 1, borderColor: '#E7E9F2', paddingHorizontal: 12, justifyContent: 'center' }, filterActive: { backgroundColor: '#5146E5', borderColor: '#5146E5' }, filterText: { color: '#777E90', fontSize: 12, fontWeight: '700' }, filterTextActive: { color: '#fff' }, sortRow: { flexDirection: 'row', marginBottom: 8, gap: 6 }, sort: { paddingVertical: 7, paddingHorizontal: 9, borderRadius: 6 }, sortActive: { backgroundColor: '#ECEEFE' }, sortText: { color: '#777E90', fontSize: 12, textTransform: 'capitalize' }, sortTextActive: { color: '#5146E5', fontWeight: '800' },
-  row: { minHeight: 74, backgroundColor: '#fff', borderRadius: 8, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, marginBottom: 8 }, avatar: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center', marginRight: 10 }, avatarText: { color: '#fff', fontWeight: '800' }, item: { color: '#171923', fontWeight: '800' }, meta: { color: '#777E90', fontSize: 11, marginTop: 3 }, amount: { color: '#171923', fontWeight: '800', marginLeft: 8 }, delete: { width: 38, height: 38, alignItems: 'center', justifyContent: 'center', marginLeft: 2 }, empty: { alignItems: 'center', paddingTop: 80 }, emptyTitle: { color: '#171923', fontSize: 18, fontWeight: '800' }, emptyText: { color: '#777E90', marginTop: 6 },
+  page: { flex: 1, backgroundColor: '#F8F5EA', paddingHorizontal: 18 }, title: { color: '#193A2B', fontSize: 28, fontWeight: '800', paddingTop: 58, marginBottom: 16 }, search: { height: 58, borderRadius: 18, borderWidth: 1, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, marginBottom: 14 }, searchInput: { flex: 1, paddingHorizontal: 10, fontSize: 15 }, filter: { height: 40, borderRadius: 20, borderWidth: 1, paddingHorizontal: 15, justifyContent: 'center' }, filterActive: { backgroundColor: '#075C3B', borderColor: '#075C3B' }, filterText: { fontSize: 12, fontWeight: '700' }, filterTextActive: { color: '#fff' }, sortRow: { flexDirection: 'row', marginBottom: 10, gap: 6 }, sort: { paddingVertical: 9, paddingHorizontal: 12, borderRadius: 16 }, sortActive: { backgroundColor: '#E4EFE7' }, sortText: { fontSize: 12, textTransform: 'capitalize' }, sortTextActive: { color: '#075C3B', fontWeight: '800' },
+  row: { minHeight: 82, borderRadius: 20, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, marginBottom: 10 }, expenseDetails: { flex: 1, minHeight: 82, flexDirection: 'row', alignItems: 'center' }, avatar: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center', marginRight: 12 }, avatarText: { color: '#fff', fontWeight: '800' }, item: { color: '#193A2B', fontWeight: '800' }, meta: { color: '#718174', fontSize: 11, marginTop: 4 }, amount: { color: '#193A2B', fontWeight: '800', marginLeft: 8 }, delete: { width: 42, height: 42, alignItems: 'center', justifyContent: 'center', marginLeft: 3 }, empty: { alignItems: 'center', paddingTop: 80 }, emptyTitle: { color: '#193A2B', fontSize: 18, fontWeight: '800' }, emptyText: { color: '#718174', marginTop: 6 },
 });

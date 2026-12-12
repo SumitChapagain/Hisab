@@ -1,21 +1,22 @@
 import { useState } from 'react';
-import { View, Text, TextInput, Pressable, ScrollView, StyleSheet, Alert } from 'react-native';
+import { View, Text, TextInput, Pressable, ScrollView, StyleSheet, Alert, Image } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Plus, Trash2, ArrowRight } from 'lucide-react-native';
 import { createGroup } from '../src/data/database';
-
-const COLORS = ['#5146E5', '#16A36A', '#F59E0B', '#EF4444', '#8B7CF6', '#0EA5E9'];
+import { useTheme } from '../src/theme';
 
 export default function Onboarding() {
   const router = useRouter();
+  const { colors } = useTheme();
   const [step, setStep] = useState(0);
   const [groupName, setGroupName] = useState('');
   const [description, setDescription] = useState('');
-  const [members, setMembers] = useState([{ name: '', color: COLORS[0] }]);
+  const [members, setMembers] = useState([{ name: '', color: colors.primary }]);
 
   const addMember = () => {
     if (members.length >= 20) return;
-    setMembers([...members, { name: '', color: COLORS[members.length % COLORS.length] }]);
+    const palette = [colors.primary, colors.success, colors.accent, colors.danger, '#5B8291'];
+    setMembers([...members, { name: '', color: palette[members.length % palette.length] }]);
   };
 
   const finish = async () => {
@@ -27,49 +28,49 @@ export default function Onboarding() {
   };
 
   if (step === 0) return (
-    <View style={styles.welcome}>
-      <View style={styles.logo}><Text style={styles.logoText}>ह</Text></View>
+    <View style={[styles.welcome, { backgroundColor: colors.brand }]}>
+      <Image source={require('../assets/splash-icon.png')} style={styles.logo} resizeMode="contain" />
       <Text style={styles.brand}>Hisab</Text>
       <Text style={styles.tagline}>Every Expense. Every Share. Sorted.</Text>
-      <Pressable style={styles.primary} onPress={() => setStep(1)}><Text style={styles.primaryText}>Get started</Text><ArrowRight color="#fff" size={20} /></Pressable>
+      <Pressable style={[styles.primary, { backgroundColor: colors.accent }]} onPress={() => setStep(1)}><Text style={[styles.primaryText, { color: colors.brand }]}>Get started</Text><ArrowRight color={colors.brand} size={20} /></Pressable>
     </View>
   );
 
   if (step === 1) return (
-    <View style={styles.page}>
-      <Text style={styles.eyebrow}>STEP 1 OF 2</Text>
-      <Text style={styles.title}>Create your group</Text>
-      <TextInput style={styles.input} placeholder="Group name" value={groupName} onChangeText={setGroupName} />
-      <TextInput style={[styles.input, styles.textArea]} placeholder="Description (optional)" value={description} onChangeText={setDescription} multiline />
-      <Pressable style={styles.primary} onPress={() => setStep(2)}><Text style={styles.primaryText}>Continue</Text><ArrowRight color="#fff" size={20} /></Pressable>
+    <View style={[styles.page, { backgroundColor: colors.background }]}>
+      <Text style={[styles.eyebrow, { color: colors.primary }]}>STEP 1 OF 2</Text>
+      <Text style={[styles.title, { color: colors.text }]}>Create your group</Text>
+      <TextInput style={[styles.input, { backgroundColor: colors.surface, borderColor: colors.border, color: colors.text }]} placeholder="Group name" placeholderTextColor={colors.secondary} value={groupName} onChangeText={setGroupName} />
+      <TextInput style={[styles.input, styles.textArea, { backgroundColor: colors.surface, borderColor: colors.border, color: colors.text }]} placeholder="Description (optional)" placeholderTextColor={colors.secondary} value={description} onChangeText={setDescription} multiline />
+      <Pressable style={[styles.primary, { backgroundColor: colors.accent }]} onPress={() => setStep(2)}><Text style={[styles.primaryText, { color: colors.brand }]}>Continue</Text><ArrowRight color={colors.brand} size={20} /></Pressable>
     </View>
   );
 
   return (
-    <View style={styles.page}>
-      <Text style={styles.eyebrow}>STEP 2 OF 2</Text>
-      <Text style={styles.title}>Add members</Text>
+    <View style={[styles.page, { backgroundColor: colors.background }]}>
+      <Text style={[styles.eyebrow, { color: colors.primary }]}>STEP 2 OF 2</Text>
+      <Text style={[styles.title, { color: colors.text }]}>Add members</Text>
       <ScrollView style={{ width: '100%' }} showsVerticalScrollIndicator={false}>
         {members.map((member, index) => (
-          <View key={index} style={styles.memberRow}>
+          <View key={index} style={[styles.memberRow, { backgroundColor: colors.surface }]}>
             <View style={[styles.avatar, { backgroundColor: member.color }]}><Text style={styles.avatarText}>{member.name.slice(0, 1).toUpperCase() || '+'}</Text></View>
-            <TextInput style={styles.memberInput} placeholder={index === 0 ? 'Your name' : 'Friend name'} value={member.name} onChangeText={(name) => setMembers(members.map((item, i) => i === index ? { ...item, name } : item))} />
-            {index > 0 && <Pressable onPress={() => setMembers(members.filter((_, i) => i !== index))}><Trash2 color="#777E90" size={20} /></Pressable>}
+            <TextInput style={[styles.memberInput, { color: colors.text }]} placeholder={index === 0 ? 'Your name' : 'Friend name'} placeholderTextColor={colors.secondary} value={member.name} onChangeText={(name) => setMembers(members.map((item, i) => i === index ? { ...item, name } : item))} />
+            {index > 0 && <Pressable onPress={() => setMembers(members.filter((_, i) => i !== index))}><Trash2 color={colors.secondary} size={20} /></Pressable>}
           </View>
         ))}
-        <Pressable style={styles.addMember} onPress={addMember}><Plus size={18} color="#5146E5" /><Text style={styles.addMemberText}>Add member</Text></Pressable>
+        <Pressable style={styles.addMember} onPress={addMember}><Plus size={18} color={colors.primary} /><Text style={[styles.addMemberText, { color: colors.primary }]}>Add member</Text></Pressable>
       </ScrollView>
-      <Pressable style={styles.primary} onPress={finish}><Text style={styles.primaryText}>Finish setup</Text><ArrowRight color="#fff" size={20} /></Pressable>
+      <Pressable style={[styles.primary, { backgroundColor: colors.accent }]} onPress={finish}><Text style={[styles.primaryText, { color: colors.brand }]}>Finish setup</Text><ArrowRight color={colors.brand} size={20} /></Pressable>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  welcome: { flex: 1, backgroundColor: '#5146E5', alignItems: 'center', justifyContent: 'center', padding: 24 },
-  logo: { width: 88, height: 88, borderRadius: 24, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
-  logoText: { color: '#5146E5', fontSize: 48, fontWeight: '800' }, brand: { color: '#fff', fontSize: 36, fontWeight: '800', marginTop: 18 }, tagline: { color: '#E8E6FF', fontSize: 16, marginTop: 8, marginBottom: 48 },
-  page: { flex: 1, backgroundColor: '#F7F8FC', padding: 24, paddingTop: 72, alignItems: 'center' }, eyebrow: { alignSelf: 'flex-start', color: '#5146E5', fontWeight: '700', marginBottom: 8 }, title: { alignSelf: 'flex-start', color: '#171923', fontSize: 30, fontWeight: '800', marginBottom: 28 },
-  input: { width: '100%', backgroundColor: '#fff', borderRadius: 12, borderWidth: 1, borderColor: '#E7E9F2', padding: 16, marginBottom: 12, fontSize: 16 }, textArea: { height: 100, textAlignVertical: 'top' },
-  primary: { width: '100%', height: 56, borderRadius: 12, backgroundColor: '#5146E5', alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8, marginTop: 'auto' }, primaryText: { color: '#fff', fontSize: 16, fontWeight: '700' },
-  memberRow: { width: '100%', flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff', borderRadius: 12, padding: 10, marginBottom: 10 }, avatar: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center' }, avatarText: { color: '#fff', fontWeight: '800' }, memberInput: { flex: 1, paddingHorizontal: 12, fontSize: 16 }, addMember: { height: 48, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 6 }, addMemberText: { color: '#5146E5', fontWeight: '700' },
+  welcome: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
+  logo: { width: 240, height: 210 },
+  brand: { color: '#FBF3E4', fontSize: 36, fontWeight: '800', marginTop: 18 }, tagline: { color: '#E7DDC2', fontSize: 16, marginTop: 8, marginBottom: 48 },
+  page: { flex: 1, padding: 24, paddingTop: 72, alignItems: 'center' }, eyebrow: { alignSelf: 'flex-start', fontWeight: '700', marginBottom: 8 }, title: { alignSelf: 'flex-start', fontSize: 30, fontWeight: '800', marginBottom: 28 },
+  input: { width: '100%', borderRadius: 16, borderWidth: 1, padding: 16, marginBottom: 14, fontSize: 16 }, textArea: { height: 108, textAlignVertical: 'top' },
+  primary: { width: '100%', height: 60, borderRadius: 20, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8, marginTop: 'auto' }, primaryText: { fontSize: 16, fontWeight: '700' },
+  memberRow: { width: '100%', minHeight: 68, flexDirection: 'row', alignItems: 'center', borderRadius: 20, padding: 12, marginBottom: 12 }, avatar: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center' }, avatarText: { color: '#fff', fontWeight: '800' }, memberInput: { flex: 1, paddingHorizontal: 12, fontSize: 16 }, addMember: { height: 50, borderRadius: 18, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 6 }, addMemberText: { fontWeight: '700' },
 });

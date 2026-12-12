@@ -2,14 +2,16 @@
   "expo": {
     "name": "Hisab",
     "slug": "hisab",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "orientation": "portrait",
     "scheme": "hisab",
     "icon": "./assets/icon.png",
+    "backgroundColor": "#023F25",
     "splash": {
       "image": "./assets/splash-icon.png",
+      "imageWidth": 260,
       "resizeMode": "contain",
-      "backgroundColor": "#5146E5"
+      "backgroundColor": "#023F25"
     },
     "userInterfaceStyle": "light",
     "ios": {
@@ -18,9 +20,8 @@
     "android": {
       "package": "com.hisab.expensemanager",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#023F25",
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
@@ -32,6 +33,16 @@
       "expo-router",
       "expo-sqlite",
       "expo-sharing"
-    ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "3db008f7-a785-4aac-b339-a81ea25cb5d4"
+      }
+    }
   }
 }
